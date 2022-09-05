@@ -53,4 +53,11 @@ Or how about generating a random UUID in TypeScript?
 - `type` - A type (e.g. `Int` becomes `number` in TypeScript
 - `typeRef` - A reference to the class of a type (e.g. `Int::class` becomes `Number` in TypeScript)
 
+## More Examples
+
+The vast majority of the built-in equivalents are done in this same `YAML` format.  You can find those here: 
+
+- [Swift](https://github.com/lightningkite/khrysalis/tree/master/jvm-runtime/src/main/equivalents/swift)
+- [TypeScript](https://github.com/lightningkite/khrysalis/tree/master/jvm-runtime/src/main/equivalents/ts)
+
 More information can be found in [the equivalents documentation](https://github.com/lightningkite/khrysalis/blob/master/docs/Equivalents.md).
