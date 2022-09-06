@@ -76,6 +76,12 @@ You can run the translation using the Gradle tasks in the `ios` and `web` groups
 
 Note that your project must compile in Kotlin successfully already to use them.
 
+## Commonly Paired Libraries
+
+- [RxPlus libraries](https://github.com/lightningkite/rxkotlin-plus) - a set of libraries built to make Android development more efficient and already have prepared Khrysalis equivalents.
+- [Android Layout Translator](https://github.com/lightningkite/android-layout-translator) - a Gradle plugin that translates your layouts and resources to web and iOS.
+- [Lightning Server](https://github.com/lightningkite/lightning-server) - A server backend library which generates a Khrysalis-compatible SDKs for the APIs that you write.
+
 ## Troubleshooting
 
 ### Missing Translations
