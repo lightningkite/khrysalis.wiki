@@ -69,3 +69,17 @@ khrysalis {
     webSourceFolder = rootDir.resolve("web/src")  // The location to place the translated files.
 }
 ```
+
+## Running the translation
+
+You can run the translation using the Gradle tasks in the `ios` and `web` groups.
+
+Note that your project must compile in Kotlin successfully already to use them.
+
+## Troubleshooting
+
+### Missing Translations
+
+This issue is characterized by seeing the Kotlin name of something used in the TypeScript or Swift outputs.  It means the equivalent information is not being loaded correctly or is missing.  It is most likely you missed an `equivalents()` dependency.
+
+If certain translations don't seem to be working, you can use the Gradle task `listEquivalentFiles` to list every equivalent file it is successfully loading.  That should help identify such issues.
