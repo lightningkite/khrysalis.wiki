@@ -304,3 +304,53 @@ export function xStringSha1(this_: string): string {
 ```
 
 You can find more about equivalents [here](https://github.com/lightningkite/khrysalis/blob/master/docs/Equivalents.md).  Note that all the built-in equivalents are all written in this form as well, so you can use them as examples!
+
+## Using a library that already has equivalents
+
+The best example of a library that already have equivalents is the RxPlus set of libraries.  Let's add the dependency to our Gradle file:
+
+```kotlin
+val rxPlusVersion: String by extra
+dependencies {
+    // ...
+
+    // This dependency is for Kotlin JVM
+    implementation("com.lightningkite.rx:rxplus:$rxPlusVersion")
+
+    // This dependency is for doing translations, and contains tons of equivalents we want to use
+    equivalents("com.lightningkite.rx:rxplus:$rxPlusVersion:equivalents")
+}
+```
+
+Now we can use them!
+
+```kotlin
+fun test() {
+    Observable.just(1, 2, 3)
+        .map { it + 1 }
+        .delay(1000L, TimeUnit.MILLISECONDS, AndroidSchedulers.mainThread())
+        .subscribeBy {
+            println("Hello!")
+        }
+}
+```
+
+```swift
+import RxSwift
+public func test() -> Void {
+    Observable.just(1, 2, 3)
+        .map { (it) -> Int in it + 1 }
+        .delay(.milliseconds(1000), scheduler: MainScheduler.instance)
+        .subscribe(onNext: { (it) -> Void in print("Hello!") })
+}
+```
+
+```typescript
+import { of } from 'rxjs'
+import { delay, map } from 'rxjs/operators'
+export function test(): void {
+    of(1, 2, 3).pipe(map((it: number): number => (it + 1))).pipe(delay(1000)).subscribe((it: number): void => {
+        console.log("Hello!");
+    }, undefined, undefined);
+}
+```
