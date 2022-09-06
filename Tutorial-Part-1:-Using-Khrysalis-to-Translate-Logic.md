@@ -264,6 +264,7 @@ There's no such thing as `MessageDigest` in Swift!  The built-in Khrysalis trans
 - id: java.security.MessageDigest.digest
   type: call
   arguments: [ByteArray]
+  # Putting a string directly into `template` is just a shorthand for breaking it up into `pattern` and `imports` given that you're not using any imports.
   template: '~this~.hash(data: ~0~)'  # Here's what should be written in Swift.  ~this~ will be replaced with the receiver, and ~0~ with the first argument.
 ```
 
