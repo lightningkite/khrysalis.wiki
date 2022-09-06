@@ -170,7 +170,7 @@ setUpDataClass(Post)
 
 Interestingly, it seems to avoid defining a lot of things manually instead uses some kind of magic `setUpDataClass()` function.  This is to shrink the size of the code in JS, where size is particularly sensitive.  However, we'd still like all of the tools that are granted from a Kotlin data class.  As such, `setUpDataClass()` was implemented in the `khrysalis-runtime` so that we could get the best of both worlds.
 
-## More stuff translates than you might thing
+## More stuff translates than you might think
 
 Let's try refactoring our function above and leverage a lot of nice Kotlin features:
 
@@ -304,6 +304,22 @@ export function xStringSha1(this_: string): string {
 ```
 
 You can find more about equivalents [here](https://github.com/lightningkite/khrysalis/blob/master/docs/Equivalents.md).  Note that all the built-in equivalents are all written in this form as well, so you can use them as examples!
+
+## ...but not everything can translate yet.
+
+Not everything that you can write in Kotlin can be translated.
+
+A good example of this is early returning out of a function argument:
+
+```kotlin
+// Kotlin
+fun cannotTranslate(value: Int? = null) {
+    // Can't translate this early return!
+    otherFunction(value ?: return)
+}
+```
+
+Be warned.  Not every circumstance is known, and some are harder to add in support for than others.  If you encounter an unsupported case, please report it as an issue and put it into the [known untranslatables wiki page](Not-Currently-Translatable). 
 
 ## Using a library that already has equivalents
 
